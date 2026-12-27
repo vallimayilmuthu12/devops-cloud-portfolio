@@ -1,0 +1,27 @@
+# Python virtual environments
+venv/
+.venv/
+.venv-ci/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.kubeconfig
+*.pem
+*.key
+*.crt
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Temporary files
+*.log
+*.tar

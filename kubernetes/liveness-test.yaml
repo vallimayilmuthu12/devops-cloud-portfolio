@@ -1,0 +1,28 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: liveness-test
+  namespace: readiness-lab
+spec:
+  containers:
+    - name: flask-container
+      image: flask-ci-cd:jenkins
+      imagePullPolicy: Never
+      ports:
+        - containerPort: 5000
+
+      readinessProbe:
+        httpGet:
+          path: /health
+          port: 5000
+        initialDelaySeconds: 5
+        periodSeconds: 5
+
+      livenessProbe:
+        httpGet:
+          path: /not-alive
+          port: 5000
+        initialDelaySeconds: 10
+        periodSeconds: 5
+        failureThreshold: 3
